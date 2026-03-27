@@ -1,0 +1,145 @@
+{% extends 'SProvider/Header.html' %}
+{% block researchblock %}
+
+<style>
+
+/* TITLE */
+.section-title{
+    font-size:26px;
+    font-weight:700;
+    padding:15px;
+
+    background: linear-gradient(90deg,#6366f1,#8b5cf6);
+    color:white;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+/* CONTAINER */
+.table-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+
+/* TABLE */
+.modern-table{
+    width:80%;
+    border-collapse:collapse;
+
+    font-size:17px;   /* 🔥 increased */
+
+    border-radius:15px;
+    overflow:hidden;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* HEADER */
+.modern-table thead{
+    background: linear-gradient(90deg,#6366f1,#8b5cf6);
+}
+
+.modern-table th{
+    color:white;
+    padding:18px;
+    text-align:center;
+
+    font-size:18px;   /* 🔥 bigger */
+    font-weight:600;
+}
+
+/* BODY */
+.modern-table td{
+    padding:18px;
+    text-align:center;
+
+    font-size:17px;   /* 🔥 bigger */
+
+    border-bottom:1px solid #e5e7eb;
+}
+
+/* ROW COLORS */
+.modern-table tbody tr:nth-child(even){
+    background:#f9fafb;
+}
+
+/* HOVER */
+.modern-table tbody tr:hover{
+    background:#e0e7ff;
+    transform:scale(1.01);
+    transition:0.2s;
+}
+
+/* 🔥 FRAUD TEXT */
+.fraud{
+    color:#dc2626;
+    font-weight:700;
+    font-size:18px;
+}
+
+/* 🔥 SAFE TEXT */
+.safe{
+    color:#16a34a;
+    font-weight:700;
+    font-size:18px;
+}
+
+/* 🔥 RATIO */
+.ratio{
+    font-weight:700;
+    color:#4f46e5;
+    font-size:18px;
+}
+
+</style>
+
+<h2 class="section-title">
+    Fraud Detection Ratio in E-commerce Transactions
+</h2>
+
+<div class="table-container">
+
+    <table class="modern-table">
+
+        <thead>
+            <tr>
+                <th>Fraud Status</th>
+                <th>Ratio (%)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for object in objs %}
+            <tr>
+
+                <!-- STATUS -->
+                <td>
+                    {% if "No Fraud" in object.names %}
+                        <span class="safe">{{object.names}}</span>
+                    {% else %}
+                        <span class="fraud">{{object.names}}</span>
+                    {% endif %}
+                </td>
+
+                <!-- RATIO -->
+                <td>
+                    <span class="ratio">{{object.ratio}}</span>
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

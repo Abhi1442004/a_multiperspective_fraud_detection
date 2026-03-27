@@ -1,0 +1,404 @@
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:"Segoe UI",Arial,sans-serif;
+
+background: linear-gradient(135deg,#0f172a,#1e293b,#020617);
+
+color:white;
+min-height:100vh;
+}
+
+/* PAGE TITLE */
+
+.page-title{
+width:100%;
+text-align:center;
+padding:20px;
+
+font-size:24px;
+font-weight:700;
+
+background: linear-gradient(90deg,#7c3aed,#9333ea);
+
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+margin-top:15px;
+
+display:flex;
+gap:12px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.navbar a{
+text-decoration:none;
+padding:10px 20px;
+border-radius:30px;
+
+background: rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.3);
+
+backdrop-filter: blur(10px);
+
+color:white;
+
+transition:0.3s;
+}
+
+.navbar a:hover{
+background:white;
+color:black;
+}
+
+/* 🔥 MAIN CARD (FIXED) */
+
+.content-card{
+width:95%;
+max-width:1400px;
+
+margin:40px auto;
+
+padding:35px;
+
+border-radius:18px;
+
+background: rgba(255,255,255,0.08);
+
+backdrop-filter: blur(15px);
+
+border:1px solid rgba(255,255,255,0.15);
+
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+
+text-align:center;   /* ✅ FIXED */
+}
+
+/* IMAGES */
+
+.content-card img{
+width:80%;
+max-width:600px;
+
+border-radius:12px;
+
+margin-top:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* FORM */
+
+form input, select, textarea{
+width:100%;
+padding:8px;
+margin-top:5px;
+
+border-radius:6px;
+border:none;
+}
+
+button, input[type=submit]{
+background:#7c3aed;
+color:white;
+
+border:none;
+padding:10px 20px;
+
+border-radius:8px;
+
+cursor:pointer;
+}
+
+button:hover{
+background:#5b21b6;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+background:#ffffff;
+border-radius:10px;
+overflow:hidden;
+color:#111827;
+}
+
+th{
+background:#4f46e5;
+color:white;
+padding:12px;
+text-align:left;
+}
+
+td{
+padding:12px;
+border-bottom:1px solid #e5e7eb;
+color:#111827;
+}
+
+tr:nth-child(even){
+background:#f3f4f6;
+}
+
+tr:hover{
+background:#e0e7ff;
+}
+
+/* TITLES */
+
+.section-title{
+background:#4f46e5;
+color:white;
+padding:10px;
+border-radius:6px;
+text-align:center;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.dataset-header{
+background:#ef4444;
+color:white;
+padding:8px;
+border-radius:6px;
+text-align:center;
+font-weight:bold;
+margin-bottom:10px;
+}
+/* 🔥 DARK TABLE (MATCHES YOUR UI) */
+
+.dark-table{
+    width:100%;
+    border-collapse:collapse;
+    border-radius:12px;
+    overflow:hidden;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+
+    color:#e5e7eb;
+}
+
+/* HEADER */
+.dark-table th{
+    background: linear-gradient(90deg,#6366f1,#8b5cf6);
+    color:white;
+    padding:12px;
+    text-align:center;
+    font-weight:600;
+}
+
+/* CELLS */
+.dark-table td{
+    padding:10px;
+    text-align:center;
+    font-size:14px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+/* ROW COLORS */
+.dark-table tr:nth-child(even){
+    background: rgba(255,255,255,0.03);
+}
+
+/* HOVER EFFECT */
+.dark-table tr:hover{
+    background: rgba(99,102,241,0.2);
+}
+
+/* REMOVE OLD RED HEADER */
+.dataset-header{
+    background: linear-gradient(90deg,#6366f1,#8b5cf6);
+}
+/* 🔥 FIXED TABLE DESIGN */
+
+.table-container{
+    overflow-x:auto;
+    margin-top:20px;
+}
+
+/* MAIN TABLE */
+.modern-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    border-radius:12px;
+    overflow:hidden;
+
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+}
+
+/* HEADER */
+.modern-table thead{
+    background: linear-gradient(90deg,#6366f1,#8b5cf6);
+}
+
+.modern-table th{
+    color:white;
+    padding:10px;
+    text-align:center;
+    font-size:13px;
+}
+
+/* BODY */
+.modern-table td{
+    padding:10px;
+    text-align:center;
+    color:#e5e7eb;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* ROW COLORS */
+.modern-table tbody tr:nth-child(even){
+    background: rgba(255,255,255,0.03);
+}
+
+/* HOVER */
+.modern-table tbody tr:hover{
+    background: rgba(99,102,241,0.15);
+}
+
+/* PREDICTION HIGHLIGHT */
+.prediction{
+    font-weight:bold;
+    color:#22c55e; /* green */
+}
+/* 🔥 FINAL TABLE DESIGN (KEEP ONLY THIS VERSION) */
+
+.table-container{
+    overflow-x:auto;
+    margin-top:20px;
+}
+
+.modern-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    border-radius:12px;
+    overflow:hidden;
+    background:white;
+}
+
+.modern-table thead{
+    background: linear-gradient(90deg,#6366f1,#8b5cf6);
+}
+
+.modern-table th{
+    color:white;
+    padding:12px;
+    text-align:center;
+    font-weight:600;
+}
+
+.modern-table td{
+    padding:12px;
+    text-align:center;
+    color:#111827;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.modern-table tbody tr:nth-child(even){
+    background:#f8fafc;
+}
+
+.modern-table tbody tr:hover{
+    background:#e0e7ff;
+}
+
+/* PREDICTION COLORS */
+.prediction{
+    font-weight:bold;
+    color:#16a34a;
+}
+
+/* 🔥 CHART CENTER + STYLE */
+
+.chart-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:30px;
+}
+
+#chartContainer{
+    width:900px !important;
+    height:400px !important;
+
+    background:white;                /* ✅ FIX */
+    padding:15px;                   /* ✅ FIX */
+    border-radius:12px;             /* ✅ FIX */
+    box-shadow:0 10px 25px rgba(0,0,0,0.4); /* ✅ FIX */
+}
+
+/* BUTTON STYLE */
+.chart-btn{
+    padding:8px 15px;
+    margin:5px;
+    border-radius:6px;
+    background:#6366f1;
+    color:white;
+    text-decoration:none;
+}
+
+.chart-btn:hover{
+    background:#4f46e5;
+}
+/* 🔥 HOMEPAGE IMAGE UPGRADE */
+
+.image-card{
+    margin:30px auto;
+    max-width:650px;
+
+    border-radius:16px;
+    overflow:hidden;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    transition:0.4s;
+    box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+/* HOVER EFFECT */
+.image-card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 25px 60px rgba(0,0,0,0.8);
+}
+
+/* IMAGE */
+.image-card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+/* ZOOM EFFECT */
+.image-card:hover img{
+    transform:scale(1.05);
+}
+
+/* TEXT */
+.image-text{
+    padding:12px;
+    font-size:15px;
+    color:#e5e7eb;
+}
+
+/* HIGHLIGHT */
+.highlight{
+    color:#818cf8;
+    font-weight:600;
+}

@@ -1,0 +1,32 @@
+{% extends 'SProvider/Header.html' %}
+{% block researchblock %}
+
+<h2 class="section-title">VIEW ALL REMOTE USERS</h2>
+
+<table>
+    <tr>
+        <th>User Name</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Address</th>
+        <th>Mobile</th>
+        <th>Country</th>
+        <th>State</th>
+        <th>City</th>
+    </tr>
+
+    {% for o in objects %}
+    <tr>
+        <td>{{o.username}}</td>
+        <td>{{o.email}}</td>
+        <td>{{o.gender}}</td>
+        <td>{{o.address}}</td>
+        <td>{{o.phoneno}}</td>
+        <td>{{o.country}}</td>
+        <td>{{o.state}}</td>
+        <td>{{o.city}}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

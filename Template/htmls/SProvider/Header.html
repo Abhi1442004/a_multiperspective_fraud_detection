@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Service Provider</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter:400,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+
+<h1 class="page-title">
+    A Multi-perspective Fraud Detection Method for Multi-Participant E-commerce Transactions
+</h1>
+
+<nav class="navbar">
+    <a href="{% url 'train_model' %}">Train & Test Data</a>
+    <a href="{% url 'likeschart' 'bar' %}">Accuracy (Bar)</a>
+    <a href="{% url 'charts1' 'line' %}">Accuracy Results</a>
+    <a href="{% url 'View_Fraud_Detection_Status' %}">Fraud Prediction</a>
+    <a href="{% url 'View_Fraud_Detection_Ratio' %}">Fraud Ratio</a>
+    <a href="{% url 'Download_Trained_DataSets' %}">Download Dataset</a>
+    <a href="{% url 'charts' 'line' %}">Fraud Ratio Chart</a>
+    <a href="{% url 'View_Remote_Users' %}">Remote Users</a>
+    <a class="logout" href="{% url 'index' %}">Logout</a>
+</nav>
+
+<div class="container">
+    <div class="content-card">
+        {% block researchblock %}
+        {% endblock %}
+    </div>
+</div>
+
+</body>
+</html>

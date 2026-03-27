@@ -1,0 +1,112 @@
+{% extends 'SProvider/Header.html' %}
+{% block researchblock %}
+
+<style>
+
+/* TITLE */
+.section-title{
+    font-size:26px;          /* 🔥 increased */
+    font-weight:700;
+    padding:15px;
+
+    background: linear-gradient(90deg,#6366f1,#8b5cf6);
+    color:white;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+/* TABLE CONTAINER */
+.table-container{
+    width:100%;
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+}
+
+/* TABLE */
+.modern-table{
+    width:90%;               /* centered */
+    border-collapse:collapse;
+    font-size:16px;          /* 🔥 increased text */
+
+    border-radius:15px;
+    overflow:hidden;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* HEADER */
+.modern-table thead{
+    background: linear-gradient(90deg,#6366f1,#8b5cf6);
+}
+
+.modern-table th{
+    color:white;
+    padding:16px;            /* 🔥 more spacing */
+    text-align:center;
+
+    font-size:18px;          /* 🔥 bigger */
+    font-weight:600;
+}
+
+/* BODY */
+.modern-table td{
+    padding:16px;
+    text-align:center;
+
+    color:#111827;
+
+    font-size:16px;          /* 🔥 bigger */
+
+    border-bottom:1px solid #e5e7eb;
+}
+
+/* ROW COLORS */
+.modern-table tbody tr:nth-child(even){
+    background:#f9fafb;
+}
+
+/* HOVER */
+.modern-table tbody tr:hover{
+    background:#e0e7ff;
+    transform:scale(1.01);
+    transition:0.2s;
+}
+
+</style>
+
+<h2 class="section-title">
+    Datasets Trained and Tested Results
+</h2>
+
+<div class="table-container">
+
+    <table class="modern-table">
+
+        <thead>
+            <tr>
+                <th>Model Type</th>
+                <th>Accuracy</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for object in objs %}
+            <tr>
+                <td><b>{{object.names}}</b></td>
+                <td><b>{{object.ratio}}</b></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

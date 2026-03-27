@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Fraud Detection</title>
+
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+}
+
+.page-title{
+    background:linear-gradient(90deg,#7c3aed,#9333ea);
+    padding:15px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.navbar{
+    text-align:center;
+    margin-top:15px;
+}
+
+.navbar a{
+    color:white;
+    padding:10px 20px;
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:20px;
+    margin:5px;
+    text-decoration:none;
+}
+
+.content-card{
+    width:90%;
+    margin:auto;
+    margin-top:30px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="page-title">
+A Multi perspective Fraud Detection Method for Multi Participant Ecommerce Transactions
+</div>
+
+<div class="navbar">
+<a href="{% url 'Predict_Fraud_Detection_Type' %}">Predict Fraud</a>
+<a href="{% url 'ViewYourProfile' %}">View Profile</a>
+<a href="{% url 'index' %}">Logout</a>
+</div>
+
+<div class="content-card">
+
+{% block userblock %}
+{% endblock %}
+
+</div>
+
+</body>
+</html>

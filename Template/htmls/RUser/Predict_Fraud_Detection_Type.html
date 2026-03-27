@@ -1,0 +1,289 @@
+{% extends 'RUser/Header.html' %}
+{% block userblock %}
+
+<style>
+.form-wrapper{
+    display:flex;
+    justify-content:center;
+    margin-top:30px;
+}
+.form-card{
+    width:900px;
+    padding:30px;
+    border-radius:20px;
+    background: linear-gradient(135deg,#1e3a8a,#2563eb);
+    box-shadow:0 25px 60px rgba(0,0,0,0.8);
+}
+.form-title{
+    text-align:center;
+    font-size:22px;
+    font-weight:700;
+    color:#e0e7ff;
+}
+.sub-title{
+    text-align:center;
+    font-size:14px;
+    color:#c7d2fe;
+    margin-bottom:20px;
+}
+
+/* GRID */
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-group label{
+    font-size:12px;
+    color:#c7d2fe;
+    margin-bottom:4px;
+}
+
+.input-group input,
+.input-group select{
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    background:#e5e7eb;
+}
+
+/* BUTTONS */
+.btn-group{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.auto-btn, .clear-btn{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+}
+
+.auto-btn{
+    background: linear-gradient(135deg,#0ea5e9,#2563eb);
+}
+
+.clear-btn{
+    background: linear-gradient(135deg,#ef4444,#dc2626);
+}
+
+/* 🔥 BEAUTIFUL PREDICT BUTTON */
+.submit-btn{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+
+    background: linear-gradient(135deg,#7c3aed,#9333ea);
+    color:white;
+
+    box-shadow:0 10px 25px rgba(124,58,237,0.6);
+
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 15px 35px rgba(124,58,237,0.9);
+}
+
+/* RESULT */
+.result{
+    margin-top:20px;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    font-weight:bold;
+    color:white;
+}
+.fraud{ background:#dc2626; }
+.safe{ background:#16a34a; }
+
+</style>
+
+<div class="form-wrapper">
+<div class="form-card">
+
+<div class="form-title">🚀 Fraud Prediction</div>
+<div class="sub-title">ENTER DATASET DETAILS HERE !!!</div>
+
+<div class="btn-group">
+    <button type="button" class="auto-btn" onclick="fillSample()">⚡ Auto Fill</button>
+    <button type="button" class="clear-btn" onclick="clearForm()">🧹 Clear All</button>
+</div>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="form-grid">
+
+<!-- Order ID -->
+<div class="input-group">
+<label>Enter Order_ID</label>
+<input name="Order_ID" value="{{request.POST.Order_ID}}">
+</div>
+
+<div class="input-group">
+<label>Enter PDate</label>
+<input name="PDate" value="{{request.POST.PDate}}">
+</div>
+
+<div class="input-group">
+<label>Status</label>
+<select name="Status">
+<option {% if request.POST.Status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+<option {% if request.POST.Status == "Shipped" %}selected{% endif %}>Shipped</option>
+<option {% if request.POST.Status == "Shipped - Delivered to Buyer" %}selected{% endif %}>Shipped - Delivered to Buyer</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>Fulfilment</label>
+<select name="Fulfilment">
+<option {% if request.POST.Fulfilment == "Amazon" %}selected{% endif %}>Amazon</option>
+<option {% if request.POST.Fulfilment == "Merchant" %}selected{% endif %}>Merchant</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>Sales_Channel</label>
+<input name="Sales_Channel" value="{{request.POST.Sales_Channel}}">
+</div>
+
+<div class="input-group">
+<label>Service Level</label>
+<select name="ship_service_level">
+<option {% if request.POST.ship_service_level == "Standard" %}selected{% endif %}>Standard</option>
+<option {% if request.POST.ship_service_level == "Expedited" %}selected{% endif %}>Expedited</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>Style</label>
+<input name="Style" value="{{request.POST.Style}}">
+</div>
+
+<div class="input-group">
+<label>SKU</label>
+<input name="SKU" value="{{request.POST.SKU}}">
+</div>
+
+<div class="input-group">
+<label>Category</label>
+<input name="Category" value="{{request.POST.Category}}">
+</div>
+
+<div class="input-group">
+<label>Size</label>
+<input name="PSize" value="{{request.POST.PSize}}">
+</div>
+
+<div class="input-group">
+<label>ASIN</label>
+<input name="ASIN" value="{{request.POST.ASIN}}">
+</div>
+
+<div class="input-group">
+<label>Quantity</label>
+<input name="Qty" value="{{request.POST.Qty}}">
+</div>
+
+<div class="input-group">
+<label>Currency</label>
+<select name="currency">
+<option {% if request.POST.currency == "INR" %}selected{% endif %}>INR</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>Amount</label>
+<input name="Amount" value="{{request.POST.Amount}}">
+</div>
+
+<div class="input-group">
+<label>Payment</label>
+<select name="payment_by">
+<option {% if request.POST.payment_by == "Credit Card" %}selected{% endif %}>Credit Card</option>
+<option {% if request.POST.payment_by == "Debit card" %}selected{% endif %}>Debit card</option>
+<option {% if request.POST.payment_by == "UPI" %}selected{% endif %}>UPI</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>City</label>
+<input name="ship_city" value="{{request.POST.ship_city}}">
+</div>
+
+<div class="input-group">
+<label>State</label>
+<input name="ship_state" value="{{request.POST.ship_state}}">
+</div>
+
+<div class="input-group">
+<label>Postal Code</label>
+<input name="ship_postal_code" value="{{request.POST.ship_postal_code}}">
+</div>
+
+<div class="input-group">
+<label>Country</label>
+<input name="ship_country" value="{{request.POST.ship_country}}">
+</div>
+
+</div>
+
+<button class="submit-btn">🚀 Predict Fraud</button>
+</form>
+
+{% if objs %}
+<div class="result {% if 'Fraud' in objs %}fraud{% else %}safe{% endif %}">
+{{objs}}
+</div>
+{% endif %}
+
+</div>
+</div>
+
+<script>
+function fillSample(){
+document.forms[0].reset();
+
+document.getElementsByName("Order_ID")[0].value="182.22.31.252-10.42.0.211";
+document.getElementsByName("PDate")[0].value="04-30-22";
+document.getElementsByName("Status")[0].value="Cancelled";
+document.getElementsByName("Fulfilment")[0].value="Merchant";
+document.getElementsByName("Sales_Channel")[0].value="Amazon.in";
+document.getElementsByName("ship_service_level")[0].value="Standard";
+document.getElementsByName("Style")[0].value="SET389";
+document.getElementsByName("SKU")[0].value="SET389-KR-NP-S";
+document.getElementsByName("Category")[0].value="Set";
+document.getElementsByName("PSize")[0].value="S";
+document.getElementsByName("ASIN")[0].value="B09KXVBD7Z";
+document.getElementsByName("Qty")[0].value="0";
+document.getElementsByName("currency")[0].value="INR";
+document.getElementsByName("Amount")[0].value="647.62";
+document.getElementsByName("payment_by")[0].value="Credit Card";
+document.getElementsByName("ship_city")[0].value="MUMBAI";
+document.getElementsByName("ship_state")[0].value="MAHARASHTRA";
+document.getElementsByName("ship_postal_code")[0].value="400081";
+document.getElementsByName("ship_country")[0].value="IN";
+}
+
+function clearForm(){
+document.forms[0].reset();
+}
+</script>
+
+{% endblock %}

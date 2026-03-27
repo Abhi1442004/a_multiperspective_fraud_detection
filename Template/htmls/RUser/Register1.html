@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+<!-- ✅ WORKING ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+/* CARD */
+.register-card{
+width:420px;
+padding:30px;
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(15px);
+border-radius:18px;
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+text-align:center;
+}
+
+/* INPUT GROUP */
+.input-group{
+position:relative;
+margin:12px 0;
+}
+
+/* LEFT ICON */
+.input-group i:first-child{
+position:absolute;
+left:12px;
+top:50%;
+transform:translateY(-50%);
+color:#9ca3af;
+}
+
+/* RIGHT ICON */
+.toggle-password{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+color:#6b7280;
+}
+
+/* INPUT */
+.input-group input,
+.input-group textarea,
+.input-group select{
+width:100%;
+padding:12px 45px 12px 38px;
+border-radius:10px;
+border:none;
+outline:none;
+background:white;
+}
+
+/* TEXTAREA */
+textarea{
+resize:none;
+height:70px;
+}
+
+/* REMOVE NUMBER ARROWS */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{
+-webkit-appearance: none;
+margin: 0;
+}
+
+/* BUTTON */
+.btn-register{
+width:100%;
+margin-top:12px;
+background: linear-gradient(90deg,#7c3aed,#9333ea);
+color:white;
+border:none;
+padding:12px;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn-register:hover{
+transform:scale(1.05);
+}
+
+/* STATUS */
+.status-box{
+margin-top:15px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="register-card">
+
+<h3>Register Your Details</h3>
+
+<form method="POST" onsubmit="return validateForm()">
+{% csrf_token %}
+
+<!-- USERNAME -->
+<div class="input-group">
+<i class="fa-solid fa-user"></i>
+<input type="text" name="username" placeholder="Username" required>
+</div>
+
+<!-- PASSWORD -->
+<div class="input-group">
+<i class="fa-solid fa-lock"></i>
+<input type="password" id="password" name="password" placeholder="Password" required>
+<i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password')"></i>
+</div>
+
+<!-- CONFIRM PASSWORD -->
+<div class="input-group">
+<i class="fa-solid fa-lock"></i>
+<input type="password" id="confirm" placeholder="Confirm Password" required>
+<i class="fa-solid fa-eye toggle-password" onclick="togglePassword('confirm')"></i>
+</div>
+
+<!-- EMAIL -->
+<div class="input-group">
+<i class="fa-solid fa-envelope"></i>
+<input type="email" name="email" placeholder="Email" required>
+</div>
+
+<!-- ADDRESS -->
+<div class="input-group">
+<i class="fa-solid fa-location-dot"></i>
+<textarea name="address" placeholder="Address"></textarea>
+</div>
+
+<!-- GENDER -->
+<div class="input-group">
+<i class="fa-solid fa-venus-mars"></i>
+<select name="gender">
+<option>Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+</div>
+
+<!-- MOBILE -->
+<div class="input-group">
+<i class="fa-solid fa-phone"></i>
+<input type="number" name="phoneno" placeholder="Mobile Number" required>
+</div>
+
+<!-- COUNTRY -->
+<div class="input-group">
+<i class="fa-solid fa-globe"></i>
+<input type="text" name="country" placeholder="Country" required>
+</div>
+
+<!-- STATE -->
+<div class="input-group">
+<i class="fa-solid fa-map"></i>
+<input type="text" name="state" placeholder="State" required>
+</div>
+
+<!-- CITY -->
+<div class="input-group">
+<i class="fa-solid fa-city"></i>
+<input type="text" name="city" placeholder="City" required>
+</div>
+
+<button type="submit" class="btn-register">Register</button>
+
+</form>
+
+<div class="status-box">
+Registered Status : {{object}}
+</div>
+
+</div>
+
+<script>
+
+/* SHOW/HIDE PASSWORD */
+function togglePassword(id){
+let input = document.getElementById(id);
+input.type = input.type === "password" ? "text" : "password";
+}
+
+/* VALIDATION */
+function validateForm(){
+let pass = document.getElementById("password").value;
+let confirm = document.getElementById("confirm").value;
+
+if(pass !== confirm){
+alert("Passwords do not match!");
+return false;
+}
+return true;
+}
+
+</script>
+
+</body>
+</html>

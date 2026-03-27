@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<title>Home</title>
+
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+</head>
+
+<body>
+
+<!-- 🔥 TITLE -->
+<div class="page-title">
+A Multi perspective Fraud Detection Method for Multi Participant Ecommerce Transactions
+</div>
+
+<!-- 🔥 NAVBAR -->
+<div class="navbar">
+    <a href="{% url 'index' %}">Home</a>
+    <a href="{% url 'login' %}">Remote User</a>
+    <a href="{% url 'serviceproviderlogin' %}">Service Provider</a>
+</div>
+
+<!-- 🔥 MAIN CARD -->
+<div class="content-card">
+
+    <!-- IMAGE 1 -->
+    <div class="image-card">
+        <img src="{% static 'images/1.jpg' %}" 
+             onerror="this.src='https://via.placeholder.com/600x250?text=Fraud+Detection'">
+
+        <div class="image-text">
+            <span class="highlight">Fraud Detection</span>; Electronic transaction; 
+            Petri net; Machine learning.
+        </div>
+    </div>
+
+    <!-- IMAGE 2 -->
+    <div class="image-card">
+        <img src="{% static 'images/2.jpg' %}" 
+             onerror="this.src='https://via.placeholder.com/600x250?text=Online+Fraud'">
+
+        <div class="image-text">
+            Detection and prevention of 
+            <span class="highlight">fraudulent transactions</span> 
+            in e-commerce platforms using machine learning algorithms.
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

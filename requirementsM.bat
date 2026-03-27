@@ -1,0 +1,9 @@
+pip install Django==3.0.1
+pip install openpyxl==3.1.2
+pip install pandas==1.3.0
+pip install python-decouple==3.8
+pip install scikit-learn==1.0.1
+pip install xlwt==1.3.0
+pip install mysqlclient
+pip install seaborn
+pip install numpy==1.25.2

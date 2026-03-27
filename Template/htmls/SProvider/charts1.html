@@ -1,0 +1,106 @@
+{% extends 'SProvider/Header.html' %}
+{% block researchblock %}
+
+<style>
+.chart-wrapper{
+    display:flex;
+    justify-content:center;
+}
+
+.chart-box{
+    width:900px;
+    text-align:center;
+}
+
+.chart-title{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:15px;
+    color:white;
+}
+
+/* ✅ BUTTONS FIXED */
+.chart-buttons{
+    margin-bottom:15px;
+}
+
+.chart-btn{
+    padding:8px 18px;
+    margin:5px;
+    border-radius:8px;
+    background:#6366f1;
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.chart-btn:hover{
+    background:#4f46e5;
+}
+
+/* CHART BOX */
+#chartContainer{
+    width:100%;
+    height:420px;
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+</style>
+
+<div class="chart-wrapper">
+    <div class="chart-box">
+
+        <div class="chart-title">Accuracy Results</div>
+
+        <!-- ✅ FIXED BUTTON TEXT -->
+        <div class="chart-buttons">
+            <a class="chart-btn" href="{% url 'charts1' 'line' %}">Line Chart</a>
+            <a class="chart-btn" href="{% url 'charts1' 'pie' %}">Pie Chart</a>
+            <a class="chart-btn" href="{% url 'charts1' 'spline' %}">Spline Chart</a>
+        </div>
+
+        <div id="chartContainer"></div>
+
+    </div>
+</div>
+
+<script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
+<script>
+window.onload = function(){
+
+var chart = new CanvasJS.Chart("chartContainer", {
+    animationEnabled:true,
+    backgroundColor:"#ffffff",
+
+    axisX:{ labelFontColor:"#374151" },
+    axisY:{ gridColor:"#e5e7eb", labelFontColor:"#374151" },
+
+    data:[{
+        {% if chart_type == "line" %}
+            type:"line",
+        {% elif chart_type == "pie" %}
+            type:"pie",
+            showInLegend:true,
+            legendText:"{label}",
+        {% else %}
+            type:"spline",
+        {% endif %}
+
+        color:"#6366f1",
+
+        dataPoints:[
+            {% for o in form %}
+                {y: {{o.dcount}}, label:"{{o.names}}"},
+            {% endfor %}
+        ]
+    }]
+});
+
+chart.render();
+}
+</script>
+
+{% endblock %}
